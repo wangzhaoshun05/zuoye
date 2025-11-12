@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博客文章 - 我的个人博客</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">我的博客</h1>
+                <ul class="nav-menu">
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="blog.html" class="active">博客</a></li>
+                    <li><a href="about.html">关于我</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="blog-hero">
+            <div class="container">
+                <h1>博客文章</h1>
+                <p>分享我的技术思考和生活感悟</p>
+            </div>
+        </section>
+
+        <section class="blog-content">
+            <div class="container">
+                <div class="blog-posts">
+                    <article class="blog-post">
+                        <div class="post-header">
+                            <h2>前端开发的最佳实践</h2>
+                            <div class="post-meta">
+                                <span class="post-date">2024-11-10</span>
+                                <span class="post-category">技术</span>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>在现代前端开发中，代码规范和性能优化是至关重要的。本文将分享一些实用的最佳实践：</p>
+                            <h3>代码规范</h3>
+                            <p>使用ESLint和Prettier可以确保代码风格的一致性。配置合理的规则集能够提高代码的可读性和可维护性。</p>
+                            <h3>性能优化</h3>
+                            <p>懒加载、代码分割和缓存策略是提升应用性能的关键技术。通过合理的资源管理，可以显著改善用户体验。</p>
+                        </div>
+                    </article>
+
+                    <article class="blog-post">
+                        <div class="post-header">
+                            <h2>高效学习的方法论</h2>
+                            <div class="post-meta">
+                                <span class="post-date">2024-11-05</span>
+                                <span class="post-category">生活</span>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>在学习过程中，掌握正确的学习方法比单纯的时间投入更为重要。以下是我总结的一些有效学习策略：</p>
+                            <h3>主动学习</h3>
+                            <p>通过实践和项目应用来巩固知识，而不是被动地阅读和听课。</p>
+                            <h3>间隔重复</h3>
+                            <p>定期复习重要概念，建立长期记忆。</p>
+                        </div>
+                    </article>
+
+                    <article class="blog-post">
+                        <div class="post-header">
+                            <h2>人工智能时代的思考</h2>
+                            <div class="post-meta">
+                                <span class="post-date">2024-10-28</span>
+                                <span class="post-category">思考</span>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <p>AI技术的快速发展正在改变我们的工作和生活方式。作为开发者，我们需要思考如何应对这一变革：</p>
+                            <h3>技术整合</h3>
+                            <p>学习将AI工具集成到开发流程中，提高工作效率。</p>
+                            <h3>伦理思考</h3>
+                            <p>在技术发展的同时，也要关注AI应用的伦理问题。</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="pagination">
+                    <a href="#" class="page-link active">1</a>
+                    <a href="#" class="page-link">2</a>
+                    <a href="#" class="page-link">3</a>
+                    <a href="#" class="page-link next">下一页</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 我的个人博客. 保留所有权利.</p>
+            <div class="social-links">
+                <a href="#" class="social-link">GitHub</a>
+                <a href="#" class="social-link">微博</a>
+                <a href="#" class="social-link">邮箱</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
