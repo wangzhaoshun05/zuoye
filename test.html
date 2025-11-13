@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supabase 连接测试</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #38a169;
+        }
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success { color: #48bb78; }
+        .error { color: #f56565; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Supabase 连接测试</h1>
+        <p>URL: https://fqgasmwgrrqibntsfbdo.supabase.co</p>
+        
+        <button class="btn" onclick="testConnection()">测试连接</button>
+        <button class="btn" onclick="testGetPosts()">获取文章</button>
+        <button class="btn" onclick="testGetCategories()">获取分类</button>
+        
+        <div id="result"></div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        function log(message, type = 'info') {
+            const resultDiv = document.getElementById('result');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = type;
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            resultDiv.appendChild(logEntry);
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+
+        function testConnection() {
+            log('开始测试 Supabase 连接...', 'info');
+            
+            if (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.client) {
+                log('✅ Supabase 客户端初始化成功', 'success');
+                
+                // 测试一个简单的查询
+                window.SUPABASE_CONFIG.client
+                    .from('categories')
+                    .select('count')
+                    .single()
+                    .then(result => {
+                        if (result.error) {
+                            log('❌ 数据库查询失败: ' + result.error.message, 'error');
+                        } else {
+                            log('✅ 数据库连接正常', 'success');
+                        }
+                    })
+                    .catch(error => {
+                        log('❌ 连接测试失败: ' + error.message, 'error');
+                    });
+                    
+            } else {
+                log('❌ Supabase 客户端未正确初始化', 'error');
+            }
+        }
+
+        function testGetPosts() {
+            log('获取文章列表...', 'info');
+            
+            window.SUPABASE_CONFIG.api.getPosts()
+                .then(posts => {
+                    if (posts.length > 0) {
+                        log(`✅ 成功获取 ${posts.length} 篇文章`, 'success');
+                        posts.forEach(post => {
+                            log(`📝 ${post.title} (${post.categories.name})`, 'success');
+                        });
+                    } else {
+                        log('📭 暂无文章数据', 'info');
+                    }
+                })
+                .catch(error => {
+                    log('❌ 获取文章失败: ' + error.message, 'error');
+                });
+        }
+
+        function testGetCategories() {
+            log('获取分类列表...', 'info');
+            
+            window.SUPABASE_CONFIG.api.getCategories()
+                .then(categories => {
+                    if (categories.length > 0) {
+                        log(`✅ 成功获取 ${categories.length} 个分类`, 'success');
+                        categories.forEach(cat => {
+                            log(`🏷️ ${cat.name} (${cat.slug})`, 'success');
+                        });
+                    } else {
+                        log('📭 暂无分类数据', 'info');
+                    }
+                })
+                .catch(error => {
+                    log('❌ 获取分类失败: ' + error.message, 'error');
+                });
+        }
+
+        // 页面加载时自动测试连接
+        window.addEventListener('load', function() {
+            log('页面加载完成，开始初始化测试...', 'info');
+            setTimeout(testConnection, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>我的个人博客 - 首页</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 </head>
 <body>
     <header>
@@ -101,6 +102,90 @@
         </div>
     </footer>
 
+    <script src="config.js"></script>
     <script src="script.js"></script>
+    <script>
+        // 页面加载时动态加载数据
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHomePageData();
+        });
+
+        async function loadHomePageData() {
+            try {
+                // 获取文章数据
+                const posts = await SUPABASE_CONFIG.api.getPosts();
+                
+                if (posts.length > 0) {
+                    // 更新精选文章区域
+                    updateFeaturedPosts(posts.slice(0, 3));
+                    
+                    // 如果文章数量超过3篇，显示"查看更多"按钮
+                    if (posts.length > 3) {
+                        createViewMoreButton();
+                    }
+                }
+                
+                // 获取分类数据
+                const categories = await SUPABASE_CONFIG.api.getCategories();
+                console.log('加载的数据:', { posts, categories });
+                
+            } catch (error) {
+                console.error('加载数据失败:', error);
+            }
+        }
+
+        function updateFeaturedPosts(posts) {
+            const postsGrid = document.querySelector('.posts-grid');
+            if (!postsGrid) return;
+
+            postsGrid.innerHTML = ''; // 清空静态内容
+
+            posts.forEach(post => {
+                const postCard = createPostCard(post);
+                postsGrid.appendChild(postCard);
+            });
+        }
+
+        function createPostCard(post) {
+            const article = document.createElement('article');
+            article.className = 'post-card';
+            
+            article.innerHTML = `
+                <div class="post-image">
+                    <div class="image-placeholder" style="background-color: ${post.categories?.color || '#48bb78'}">
+                        ${post.categories?.name || '文章'}
+                    </div>
+                </div>
+                <div class="post-content">
+                    <h3>${post.title}</h3>
+                    <p>${SUPABASE_CONFIG.utils.truncateText(post.excerpt || post.content, 80)}</p>
+                    <span class="post-date">${SUPABASE_CONFIG.utils.formatDate(post.published_at || post.created_at)}</span>
+                </div>
+            `;
+
+            // 添加点击事件
+            article.addEventListener('click', function() {
+                window.location.href = `blog.html?post=${post.slug}`;
+            });
+
+            return article;
+        }
+
+        function createViewMoreButton() {
+            const container = document.querySelector('.featured-posts .container');
+            if (!container) return;
+
+            const viewMoreBtn = document.createElement('div');
+            viewMoreBtn.className = 'view-more-container';
+            viewMoreBtn.style.textAlign = 'center';
+            viewMoreBtn.style.marginTop = '30px';
+            
+            viewMoreBtn.innerHTML = `
+                <a href="blog.html" class="cta-button">查看所有文章</a>
+            `;
+            
+            container.appendChild(viewMoreBtn);
+        }
+    </script>
 </body>
 </html>

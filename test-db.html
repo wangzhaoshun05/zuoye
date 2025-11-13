@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据库测试</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>数据库连接测试</h1>
+    <div id="test-results"></div>
+    
+    <script src="config.js"></script>
+    <script>
+        async function testDatabase() {
+            const results = document.getElementById('test-results');
+            
+            try {
+                // 测试1: 检查Supabase配置
+                results.innerHTML = '<h3>测试1: 检查Supabase配置</h3>';
+                if (!window.SUPABASE_CONFIG) {
+                    results.innerHTML += '<p style="color: red">❌ Supabase配置未加载</p>';
+                    return;
+                }
+                results.innerHTML += '<p style="color: green">✅ Supabase配置已加载</p>';
+                
+                // 测试2: 获取分类
+                results.innerHTML += '<h3>测试2: 获取分类</h3>';
+                const categories = await SUPABASE_CONFIG.api.getCategories();
+                results.innerHTML += `<p>分类数量: ${categories.length}</p>`;
+                categories.forEach(cat => {
+                    results.innerHTML += `<p>分类: ${cat.name} (${cat.slug}) - 颜色: ${cat.color}</p>`;
+                });
+                
+                // 测试3: 获取文章
+                results.innerHTML += '<h3>测试3: 获取文章</h3>';
+                const posts = await SUPABASE_CONFIG.api.getPosts();
+                results.innerHTML += `<p>文章数量: ${posts.length}</p>`;
+                
+                // 测试4: 检查每个分类下的文章
+                results.innerHTML += '<h3>测试4: 分类文章匹配</h3>';
+                categories.forEach(category => {
+                    const postsInCategory = posts.filter(post => 
+                        post.categories && post.categories.slug === category.slug
+                    );
+                    results.innerHTML += `<p>分类 "${category.name}" (${category.slug}) 有 ${postsInCategory.length} 篇文章</p>`;
+                    
+                    // 显示该分类下的文章标题
+                    if (postsInCategory.length > 0) {
+                        postsInCategory.forEach(post => {
+                            results.innerHTML += `<p style="margin-left: 20px">📝 ${post.title}</p>`;
+                        });
+                    }
+                });
+                
+                // 测试5: 检查文章分类信息
+                results.innerHTML += '<h3>测试5: 文章分类信息</h3>';
+                posts.forEach(post => {
+                    if (post.categories) {
+                        results.innerHTML += `<p>文章 "${post.title}" 属于分类: ${post.categories.name} (${post.categories.slug})</p>`;
+                    } else {
+                        results.innerHTML += `<p style="color: orange">⚠️ 文章 "${post.title}" 没有分类信息</p>`;
+                    }
+                });
+                
+            } catch (error) {
+                results.innerHTML += `<p style="color: red">❌ 测试失败: ${error.message}</p>`;
+                console.error('测试失败:', error);
+            }
+        }
+        
+        // 页面加载后运行测试
+        document.addEventListener('DOMContentLoaded', testDatabase);
+    </script>
+</body>
+</html>
